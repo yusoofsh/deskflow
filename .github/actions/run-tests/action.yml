@@ -20,7 +20,7 @@ runs:
       env:
         QT_QPA_PLATFORM: offscreen
       run: |
-        ctest --test-dir  "build/src/unittests" --output-on-failure
+        ctest --test-dir  "build/src/unittests" --output-on-failure --timeout 60
         result=$?
 
         if [ $result -ne 0 ]; then
