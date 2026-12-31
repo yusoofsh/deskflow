@@ -24,6 +24,9 @@ runs:
       run: |
         ctest --test-dir  "build/src/unittests" --output-on-failure --timeout 60
         result=$?
+        # Temporary: trace the last statement the hung audio test reaches.
+        exe=$(find build -type f \( -name AudioLinkTests -o -name AudioLinkTests.exe \) | head -1)
+        timeout 45 "$exe" -v2 headsetServerHearsRemotesAndFeedsThemMic 2>&1 | grep -v INFO.*QVERIFY | tail -30
 
         if [ $result -ne 0 ]; then
           echo "Unit tests failed with code: $result" >> $GITHUB_STEP_SUMMARY
