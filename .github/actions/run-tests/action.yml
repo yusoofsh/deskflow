@@ -22,10 +22,6 @@ runs:
         # Qt aborts a hung test function and names it, before ctest's timeout.
         QTEST_FUNCTION_TIMEOUT: 30000
       run: |
-        # Temporary: trace the last statement the hung audio test reaches. Before ctest: bash -e stops there.
-        exe=$(find build -type f \( -name AudioLinkTests -o -name AudioLinkTests.exe \) | head -1)
-        QT_QPA_PLATFORM=offscreen timeout 45 "$exe" -v2 -o trace.txt,txt headsetServerHearsRemotesAndFeedsThemMic || echo "trace exit $?"
-        echo "--- trace"; tail -30 trace.txt || true
         ctest --test-dir  "build/src/unittests" --output-on-failure --timeout 60
         result=$?
 
