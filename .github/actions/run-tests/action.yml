@@ -19,8 +19,10 @@ runs:
       id: unit-tests
       env:
         QT_QPA_PLATFORM: offscreen
+        # Qt aborts a hung test function and names it, before ctest's timeout.
+        QTEST_FUNCTION_TIMEOUT: 30000
       run: |
-        ctest --test-dir  "build/src/unittests" --output-on-failure
+        ctest --test-dir  "build/src/unittests" --output-on-failure --timeout 60
         result=$?
 
         if [ $result -ne 0 ]; then
