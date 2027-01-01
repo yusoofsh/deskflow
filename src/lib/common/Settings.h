@@ -57,7 +57,6 @@ public:
   {
     inline static const auto CoreMode = QStringLiteral("core/coreMode");
     inline static const auto Interface = QStringLiteral("core/interface");
-    inline static const auto LastVersion = QStringLiteral("core/lastVersion");
     inline static const auto Port = QStringLiteral("core/port");
     inline static const auto PreventSleep = QStringLiteral("core/preventSleep");
     inline static const auto ProcessMode = QStringLiteral("core/processMode");
@@ -82,7 +81,6 @@ public:
     inline static const auto Autohide = QStringLiteral("gui/autoHide");
     inline static const auto AutoStartCore = QStringLiteral("gui/startCoreWithGui");
     inline static const auto AutoUpdateCheck = QStringLiteral("gui/enableUpdateCheck");
-    inline static const auto UpdateCheckUrl = QStringLiteral("gui/updateCheckUrl");
     inline static const auto CloseReminder = QStringLiteral("gui/closeReminder");
     inline static const auto CloseToTray = QStringLiteral("gui/closeToTray");
     inline static const auto LogExpanded = QStringLiteral("gui/logExpanded");
@@ -294,7 +292,6 @@ private:
     , Client::XScrollScale
     , Core::CoreMode
     , Core::Interface
-    , Core::LastVersion
     , Core::Port
     , Core::PreventSleep
     , Core::ProcessMode
@@ -317,7 +314,6 @@ private:
     , Gui::Autohide
     , Gui::AutoStartCore
     , Gui::AutoUpdateCheck
-    , Gui::UpdateCheckUrl
     , Gui::CloseReminder
     , Gui::CloseToTray
     , Gui::LogExpanded
